@@ -51,11 +51,6 @@ public class Enemy : MonoBehaviour, IEnemySub
             healthBar.UpdateHealthBar(health);
         }
 
-        if (!IsAlive)
-        {
-            Die();
-        }
-
         if (enemyMovement.IsStopped)
         {
             Debug.Log("SDFd");
@@ -74,9 +69,13 @@ public class Enemy : MonoBehaviour, IEnemySub
         }
     }
 
-    public bool OnDeactivated()
+    public bool TryDeactivate()
     {
-        return !IsAlive;
+        if (IsAlive)
+            return false;
+
+        Die();
+        return true;
     }
 
     public void Die()

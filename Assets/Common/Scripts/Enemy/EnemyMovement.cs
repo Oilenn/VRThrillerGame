@@ -63,8 +63,8 @@ public class EnemyMovement : MonoBehaviour, IEnemySub
 
 
 
-    public bool OnDeactivated()
+    public bool TryDeactivate()
     {
-        return !enemy.IsAlive;
+        return enemy == null || !enemy.IsAlive;
     }
 }

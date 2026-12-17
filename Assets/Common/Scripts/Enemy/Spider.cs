@@ -23,18 +23,17 @@ public class Spider : MonoBehaviour, IEnemySub
         startPos = transform.position; // Сохраняем стартовую позицию
     }
 
-    public bool OnDeactivated()
+    public bool TryDeactivate()
     {
-        return !IsAlive;
+        if (IsAlive)
+            return false;
+
+        Die();
+        return true;
     }
 
     public void OnTriggered()
     {
-        if (!IsAlive)
-        {
-            Die();
-        }
-
         // Таймер перед началом движения
         time += Time.deltaTime;
         if (time > limitTime && !isMoving)

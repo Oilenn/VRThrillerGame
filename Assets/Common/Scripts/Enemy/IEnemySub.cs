@@ -6,5 +6,5 @@ public interface IEnemySub
 {
     public void OnTriggered();
 
-    public bool OnDeactivated();
+    public bool TryDeactivate();
 }
