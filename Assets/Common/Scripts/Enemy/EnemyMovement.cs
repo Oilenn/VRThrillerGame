@@ -4,22 +4,12 @@ using UnityEngine;
 
 public class EnemyMovement : MonoBehaviour, IEnemySub
 {
+    private const float SearchRadius = 12f;
+
     [SerializeField] private Transform player;
     [SerializeField] private Enemy enemy;
     [SerializeField] private float followSpeed = 0.1f; // Скорость следования
     [SerializeField] private float distanceThreshold = 1.4f; // Минимальное расстояние до игрока
-
-    private bool isStopped;
-    public bool IsStopped {  get { return isStopped; } }
-
-
-    private bool isPlayerFound
-    {
-        get
-        {
-            return Vector3.Distance(transform.position, player.transform.position) < 12;
-        }
-    }
 
     private void Start()
     {
@@ -29,39 +19,34 @@ public class EnemyMovement : MonoBehaviour, IEnemySub
 
     public void OnTriggered()
     {
-        if (player == null) return; // Если игрока нет, ничего не делаем
+        if (!TryGetPlayerDirection(out Vector3 direction) || direction.magnitude <= distanceThreshold)
+            return;
 
-        if (isPlayerFound)
-        {
-            // Вычисление направления к игроку
-            Vector3 direction = player.position - transform.position;
+        direction.Normalize();
+        transform.position += direction * followSpeed * Time.deltaTime;
 
-            // Убираем компонент по оси Y, чтобы двигаться только в плоскости XZ
-            direction.y = 0;
-
-            // Если враг дальше заданного расстояния
-            if (direction.magnitude > distanceThreshold)
-            {
-                isStopped = false;
-                // Нормализация направления
-                direction.Normalize();
-
-                // Движение в сторону игрока
-                transform.position += direction * followSpeed * Time.deltaTime;
-
-                // Поворот в сторону игрока (только по оси Y)
-                Quaternion targetRotation = Quaternion.LookRotation(direction);
-                transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, followSpeed * Time.deltaTime);
-            }
-            else
-            {
-                isStopped = true;
-            }
-        }
+        Quaternion targetRotation = Quaternion.LookRotation(direction);
+        transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, followSpeed * Time.deltaTime);
     }
 
+    public bool IsPlayerInAttackRange()
+    {
+        return TryGetPlayerDirection(out Vector3 direction) && direction.magnitude <= distanceThreshold;
+    }
 
+    private bool TryGetPlayerDirection(out Vector3 direction)
+    {
+        direction = Vector3.zero;
+        if (player == null)
+            return false;
 
+        direction = player.position - transform.position;
+        if (direction.magnitude >= SearchRadius)
+            return false;
+
+        direction.y = 0;
+        return true;
+    }
 
     public bool TryDeactivate()
     {

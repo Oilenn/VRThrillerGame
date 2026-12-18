@@ -51,7 +51,7 @@ public class Enemy : MonoBehaviour, IEnemySub
             healthBar.UpdateHealthBar(health);
         }
 
-        if (enemyMovement.IsStopped)
+        if (enemyMovement.IsPlayerInAttackRange())
         {
             Debug.Log("SDFd");
             timer += Time.deltaTime;
