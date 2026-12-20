@@ -10,16 +10,19 @@ public class Sword : MonoBehaviour, IWeapon
 
     private void OnCollisionEnter(Collision collision)
     {
-        GameObject obj = collision.gameObject;
-        print("Collision success");
-        if (collision.gameObject.CompareTag("Enemy"))
-        {
-            Damage(obj.GetComponent<Enemy>());
-        }
+        Damage(collision.collider.GetComponentInParent<Enemy>());
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        Damage(other.GetComponentInParent<Enemy>());
     }
 
     public void Damage(Enemy enemy)
     {
-        enemy.Health -= damageHp;
+        if (enemy != null && enemy.IsAlive)
+        {
+            enemy.Health -= damageHp;
+        }
     }
 }

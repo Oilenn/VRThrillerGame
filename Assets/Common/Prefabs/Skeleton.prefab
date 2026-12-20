@@ -588,6 +588,9 @@ PrefabInstance:
       addedObject: {fileID: 6246229753804193869}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7c8db23a4837f084a93c79cebb6a5da4, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 1037091240}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7c8db23a4837f084a93c79cebb6a5da4, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 8819782552462507450}
     - targetCorrespondingSourceObject: {fileID: 7036213049465896255, guid: 7c8db23a4837f084a93c79cebb6a5da4, type: 3}
       insertIndex: -1
@@ -782,6 +785,27 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 126
   m_CollisionDetection: 0
+--- !u!65 &1037091240
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5949676722285841683}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2.4, y: 9.6, z: 3.6}
+  m_Center: {x: 0, y: 4.8, z: 0}
 --- !u!82 &8819782552462507450
 AudioSource:
   m_ObjectHideFlags: 0
