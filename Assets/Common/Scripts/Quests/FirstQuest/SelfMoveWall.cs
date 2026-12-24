@@ -1,55 +1,43 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class SelfMoveWall : MonoBehaviour
 {
-    private Vector3 start;
-
-    private bool isMoving;
-    public bool IsMoving { get { return isMoving; } }
-
-
     [SerializeField] private float targetHeightOffset = 6f; // Конечная высота подъёма
-    public float TargetHeightOffset { get { return targetHeightOffset; } }
-
-    
     public float speed = 2f; // Скорость подъёма стены
 
+    private Vector3 targetPosition;
+    private bool isMoving;
     private AudioSource audioSource;
 
-    public void Start()
+    public bool IsOpen { get; private set; }
+
+    private void Start()
     {
         audioSource = GetComponent<AudioSource>();
-        start = transform.position;
+        targetPosition = transform.position + Vector3.up * targetHeightOffset;
     }
 
     public void StartMove()
     {
+        if (isMoving || IsOpen)
+            return;
+
         isMoving = true;
         audioSource.Play();
     }
 
-    private void Move()
+    private void Update()
     {
-        Debug.Log("Move");
-        transform.position += Vector3.up * speed * Time.deltaTime;
-    }
+        if (!isMoving)
+            return;
 
-    public bool IsMoveDone()
-    {
-        return start.y + TargetHeightOffset < transform.position.y;
-    }
+        Vector3 position = Vector3.MoveTowards(transform.position, targetPosition, speed * Time.deltaTime);
+        transform.position = position;
 
-    public void Update()
-    {
-        if (isMoving && !IsMoveDone())
-        {
-            Move();
-        }
-        if (IsMoveDone())
+        if (position.Equals(targetPosition))
         {
             isMoving = false;
+            IsOpen = true;
         }
     }
 }

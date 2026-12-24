@@ -9,14 +9,13 @@ public class SecretRoomQuest : Quest
 
     public override void StepOn()
     {
-        if (button.IsPressed && !wall.IsMoving)
-        {
-            wall.StartMove();
-        }
-
-        if (wall.IsMoveDone())
+        if (wall.IsOpen)
         {
             DoneQuest();
+        }
+        else if (button.IsPressed)
+        {
+            wall.StartMove();
         }
     }
 }
