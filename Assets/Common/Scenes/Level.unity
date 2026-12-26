@@ -13085,7 +13085,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: 6a60ab475a32ae0448b56ad66aa3d2df, type: 3}
   m_Resource: {fileID: 8300000, guid: 6a60ab475a32ae0448b56ad66aa3d2df, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -15488,7 +15488,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: 1676118f3ae3756439c487b3685d78cf, type: 3}
   m_Resource: {fileID: 8300000, guid: 1676118f3ae3756439c487b3685d78cf, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -17387,7 +17387,7 @@ AudioListener:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1531758257}
-  m_Enabled: 1
+  m_Enabled: 0
 --- !u!82 &1531758260
 AudioSource:
   m_ObjectHideFlags: 0
@@ -19076,7 +19076,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: 6a60ab475a32ae0448b56ad66aa3d2df, type: 3}
   m_Resource: {fileID: 8300000, guid: 6a60ab475a32ae0448b56ad66aa3d2df, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -19969,7 +19969,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: 6a60ab475a32ae0448b56ad66aa3d2df, type: 3}
   m_Resource: {fileID: 8300000, guid: 6a60ab475a32ae0448b56ad66aa3d2df, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
