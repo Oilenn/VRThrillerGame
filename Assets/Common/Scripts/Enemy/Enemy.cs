@@ -59,8 +59,7 @@ public class Enemy : MonoBehaviour, IEnemySub
             {
                 timer = 0;
                 punchAudio.Play();
-                player.Health -= damage;
-                player.PlayPainSound();
+                player.TakeDamage(damage);
             }
         }
         else
