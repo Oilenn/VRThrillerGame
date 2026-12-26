@@ -46,6 +46,6 @@ public class Player : MonoBehaviour
             healthBar.value = health;
 
         if (health == 0)
-            SceneManager.LoadScene(0);
+            SceneManager.LoadScene(GameScenes.MainMenu);
     }
 }

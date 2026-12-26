@@ -21,7 +21,7 @@ public class MainMenuController : MonoBehaviour
 
     public void LoadGame()
     {
-        SceneManager.LoadScene(1);
+        SceneManager.LoadScene(GameScenes.Load);
     }
     public void OpenMenu()
     {
