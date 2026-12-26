@@ -1,12 +1,14 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
-//Класс для меча
 public class Sword : MonoBehaviour, IWeapon
 {
-    //дамаг от конкретного оружия, в этом случае от меча
-    private float damageHp = 10;
+    private const float BaseDamage = 10f;
+    private const float MinHitInterval = 0.2f;
+    private const float ComboWindow = 1.25f;
+
+    private Enemy lastTarget;
+    private float lastHitTime;
+    private bool comboReady;
 
     private void OnCollisionEnter(Collision collision)
     {
@@ -18,11 +20,27 @@ public class Sword : MonoBehaviour, IWeapon
         Damage(other.GetComponentInParent<Enemy>());
     }
 
+    private void OnDisable()
+    {
+        lastTarget = null;
+        comboReady = false;
+    }
+
     public void Damage(Enemy enemy)
     {
-        if (enemy != null && enemy.IsAlive)
-        {
-            enemy.Health -= damageHp;
-        }
+        if (enemy == null || !enemy.IsAlive)
+            return;
+
+        float now = Time.time;
+        bool sameTarget = enemy == lastTarget;
+        if (sameTarget && now < lastHitTime + MinHitInterval)
+            return;
+
+        bool doubleHit = sameTarget && comboReady && now <= lastHitTime + ComboWindow;
+        enemy.Health -= doubleHit ? BaseDamage * 2f : BaseDamage;
+
+        lastTarget = enemy;
+        lastHitTime = now;
+        comboReady = !doubleHit;
     }
 }
