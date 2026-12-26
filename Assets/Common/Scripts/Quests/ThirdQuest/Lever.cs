@@ -1,72 +1,62 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 
+[RequireComponent(typeof(Rigidbody), typeof(XRGrabInteractable))]
 public class Lever : MonoBehaviour
 {
-    private Rigidbody rb; // Rigidbody рычага
-    private XRBaseInteractor interactor; // Объект, который схватил рычаг
-    private bool isGrabbed = false;
-    public bool IsGrabbed { get { return isGrabbed; } }
-
+    private Rigidbody rb;
+    private XRGrabInteractable grabInteractable;
+    private Transform hand;
+    public bool IsGrabbed => hand != null;
 
     [Header("Movement Limits")]
-    public Vector2 xRotationLimits = new Vector2(-30f, 30f); // Ограничение по оси X
-    public Vector2 yRotationLimits = new Vector2(-30f, 30f); // Ограничение по оси Y
+    public Vector2 xRotationLimits = new Vector2(-30f, 30f);
+    public Vector2 yRotationLimits = new Vector2(-30f, 30f);
 
-    private Vector3 initialInteractorPosition; // Начальное положение руки
-    private Quaternion initialRotation; // Начальное вращение рычага
+    private Vector3 initialInteractorPosition;
+    private Quaternion initialRotation;
 
-
-    void Start()
+    private void Awake()
     {
         rb = GetComponent<Rigidbody>();
-        rb.constraints = RigidbodyConstraints.FreezePosition; // Фиксируем положение, но позволяем вращаться
+        grabInteractable = GetComponent<XRGrabInteractable>();
+        rb.constraints |= RigidbodyConstraints.FreezePosition;
     }
 
-    void OnEnable()
+    private void OnEnable()
     {
-        var grabInteractable = GetComponent<XRGrabInteractable>();
         grabInteractable.selectEntered.AddListener(OnGrab);
         grabInteractable.selectExited.AddListener(OnRelease);
     }
 
-    void OnDisable()
+    private void OnDisable()
     {
-        var grabInteractable = GetComponent<XRGrabInteractable>();
         grabInteractable.selectEntered.RemoveListener(OnGrab);
         grabInteractable.selectExited.RemoveListener(OnRelease);
+        hand = null;
     }
 
     private void OnGrab(SelectEnterEventArgs args)
     {
-        isGrabbed = true;
-        interactor = (XRBaseInteractor)args.interactorObject;
-        initialInteractorPosition = interactor.transform.position;
-        initialRotation = transform.rotation;
+        hand = args.interactorObject.transform;
+        initialInteractorPosition = hand.position;
+        initialRotation = rb.rotation;
     }
 
     private void OnRelease(SelectExitEventArgs args)
     {
-        isGrabbed = false;
-        interactor = null;
+        if (args.interactorObject.transform == hand)
+            hand = null;
     }
 
-    void Update()
+    private void FixedUpdate()
     {
-        if (isGrabbed && interactor != null)
-        {
-            // Разница между текущей и начальной позицией руки
-            Vector3 handDelta = interactor.transform.position - initialInteractorPosition;
+        if (!IsGrabbed)
+            return;
 
-            // Рассчитываем углы на основе смещения
-            float xAngle = Mathf.Clamp(handDelta.z * 100f, xRotationLimits.x, xRotationLimits.y); // Движение вперед-назад
-            float yAngle = Mathf.Clamp(-handDelta.x * 100f, yRotationLimits.x, yRotationLimits.y); // Движение влево-вправо
-
-            // Применяем поворот
-            Quaternion targetRotation = initialRotation * Quaternion.Euler(xAngle, yAngle, 0);
-            rb.MoveRotation(targetRotation);
-        }
+        Vector3 delta = hand.position - initialInteractorPosition;
+        float x = Mathf.Clamp(delta.z * 100f, xRotationLimits.x, xRotationLimits.y);
+        float y = Mathf.Clamp(-delta.x * 100f, yRotationLimits.x, yRotationLimits.y);
+        rb.MoveRotation(initialRotation * Quaternion.Euler(x, y, 0));
     }
 }

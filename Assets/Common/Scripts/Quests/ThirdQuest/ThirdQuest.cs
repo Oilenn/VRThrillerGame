@@ -19,6 +19,9 @@ public class ThirdQuest : Quest
     public override void StepOn()
     {
         // Шаг 1: Проверяем, потянут ли рычаг
+        if (lever == null || laser == null || targetPoint == null || door == null)
+            return;
+
         if (!leverPulled && lever.IsGrabbed)
         {
             leverPulled = true;

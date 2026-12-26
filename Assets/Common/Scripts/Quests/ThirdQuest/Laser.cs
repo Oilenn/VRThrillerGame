@@ -3,59 +3,63 @@ using UnityEngine;
 public class Laser : MonoBehaviour
 {
     [Header("Laser Settings")]
-    public GameObject laserBeam; // Префаб лазерного луча (3D объект, например, цилиндр)
-    public Transform laserSpawnPoint; // Точка, откуда выпускается лазер
-    public float laserLength = 10f; // Длина лазера
-    public LayerMask hitLayerMask; // Слои, с которыми взаимодействует лазер
+    public GameObject laserBeam;
+    public Transform laserSpawnPoint;
+    public float laserLength = 10f;
+    public LayerMask hitLayerMask;
 
-    private GameObject activeLaser; // Текущий активный лазерный луч
+    private GameObject activeLaser;
+    private Transform hitTarget;
+    private int sampledFrame = -1;
 
-    private void Update()
+    private void OnDisable()
     {
-        // Обновляем лазерный луч
-        if (activeLaser == null)
-        {
-            activeLaser = Instantiate(laserBeam, laserSpawnPoint);
-        }
-        UpdateLaserBeam();
-
-        // Проверяем попадание в цель
-        PerformRaycast();
-    }
-
-    private void UpdateLaserBeam()
-    {
-        // Настраиваем длину лазера
+        sampledFrame = -1;
+        hitTarget = null;
         if (activeLaser != null)
-        {
-            activeLaser.transform.localScale = new Vector3(0.1f, 0.1f, laserLength);
-            activeLaser.transform.localPosition = new Vector3(0, 0, laserLength / 2); // Центрируем луч
-        }
+            activeLaser.SetActive(false);
     }
 
-    private void PerformRaycast()
-    {
-        Vector3 laserStart = laserSpawnPoint.position;
-        Vector3 laserDirection = laserSpawnPoint.forward;
+    private void Update() => SampleBeam();
 
-        // Проверяем попадание
-        if (Physics.Raycast(laserStart, laserDirection, out RaycastHit hit, laserLength, hitLayerMask))
+    private void SampleBeam()
+    {
+        if (sampledFrame == Time.frameCount)
+            return;
+
+        sampledFrame = Time.frameCount;
+        hitTarget = null;
+        if (laserSpawnPoint == null)
+            return;
+
+        float length = Mathf.Max(0f, laserLength);
+        if (Physics.Raycast(laserSpawnPoint.position, laserSpawnPoint.forward, out RaycastHit hit, length, hitLayerMask))
         {
-            Debug.Log($"Laser hit: {hit.collider.name}");
+            hitTarget = hit.collider.transform;
+            length = hit.distance;
         }
+
+        if (activeLaser == null && laserBeam != null)
+            activeLaser = Instantiate(laserBeam, laserSpawnPoint, false);
+        if (activeLaser == null)
+            return;
+
+        if (!activeLaser.activeSelf)
+            activeLaser.SetActive(true);
+        Transform beam = activeLaser.transform;
+        beam.localRotation = Quaternion.identity;
+        float scale = Mathf.Abs(laserSpawnPoint.lossyScale.z);
+        float localLength = scale > Mathf.Epsilon ? length / scale : 0f;
+        beam.localScale = new Vector3(0.1f, 0.1f, localLength);
+        beam.localPosition = Vector3.forward * (localLength * 0.5f);
     }
 
     public bool IsLaserHittingTarget(Transform targetPoint)
     {
-        Vector3 laserStart = laserSpawnPoint.position;
-        Vector3 laserDirection = laserSpawnPoint.forward;
+        if (!isActiveAndEnabled || targetPoint == null)
+            return false;
 
-        // Проверяем попадание в цель
-        if (Physics.Raycast(laserStart, laserDirection, out RaycastHit hit, laserLength, hitLayerMask))
-        {
-            return hit.collider.transform == targetPoint;
-        }
-
-        return false;
+        SampleBeam();
+        return hitTarget == targetPoint;
     }
 }
