@@ -13,12 +13,4 @@ public class InteractionButton : MonoBehaviour
             isPressed = true;
         }
     }
-
-    public void Update()
-    {
-        if (isPressed)
-        {
-            Debug.Log("Pressed");
-        }
-    }
 }

@@ -53,7 +53,6 @@ public class Enemy : MonoBehaviour, IEnemySub
 
         if (enemyMovement.IsPlayerInAttackRange())
         {
-            Debug.Log("SDFd");
             timer += Time.deltaTime;
             if(timer >= endOfTime)
             {
