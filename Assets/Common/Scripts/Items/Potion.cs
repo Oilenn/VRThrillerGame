@@ -7,10 +7,10 @@ public class Potion : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (consumed || !collision.gameObject.CompareTag("Player"))
+        if (consumed)
             return;
 
-        Player player = collision.gameObject.GetComponent<Player>();
+        Player player = collision.collider.GetComponentInParent<Player>();
         if (player == null)
             return;
 

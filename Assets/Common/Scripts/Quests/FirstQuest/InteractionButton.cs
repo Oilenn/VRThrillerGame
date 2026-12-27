@@ -1,16 +1,12 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class InteractionButton : MonoBehaviour
 {
-    private bool isPressed = false;
-    public bool IsPressed {  get { return isPressed; } } 
+    public bool IsPressed { get; private set; }
+
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.CompareTag("Hand"))
-        {
-            isPressed = true;
-        }
+        if (collision.gameObject.CompareTag("Hand") || collision.collider.CompareTag("Hand"))
+            IsPressed = true;
     }
 }

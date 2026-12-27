@@ -3,7 +3,7 @@ using UnityEngine;
 public class SelfMoveWall : MonoBehaviour
 {
     [SerializeField] private float targetHeightOffset = 6f; // Конечная высота подъёма
-    public float speed = 2f; // Скорость подъёма стены
+    [SerializeField, Min(0.01f)] private float speed = 2f; // Скорость подъёма стены
 
     private Vector3 targetPosition;
     private bool isMoving;
@@ -23,7 +23,8 @@ public class SelfMoveWall : MonoBehaviour
             return;
 
         isMoving = true;
-        audioSource.Play();
+        if (audioSource != null)
+            audioSource.Play();
     }
 
     private void Update()
