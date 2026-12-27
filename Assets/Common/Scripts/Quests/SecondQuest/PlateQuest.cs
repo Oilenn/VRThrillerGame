@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class PlateQuest : Quest
@@ -9,7 +7,11 @@ public class PlateQuest : Quest
 
     public override void StepOn()
     {
-        if (plate.IsStepped && !wall.IsMoving)
+        if (wall.IsOpen)
+        {
+            DoneQuest();
+        }
+        else if (plate.IsStepped)
         {
             wall.StartMove();
         }

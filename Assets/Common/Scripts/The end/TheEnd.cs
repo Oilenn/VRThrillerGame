@@ -18,7 +18,7 @@ public class TheEnd : MonoBehaviour
 
             if(time > targetTime)
             {
-                SceneManager.LoadScene(0);
+                SceneManager.LoadScene(GameScenes.MainMenu);
             }
         }
     }

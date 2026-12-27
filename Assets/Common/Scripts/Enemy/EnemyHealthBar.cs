@@ -1,13 +1,10 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-
 using UnityEngine.UI;
 
 public class EnemyHealthBar
 {
-    private Slider healthBar; // —сылка на полоску здоровь€
-    private float maxHealth;
+    private readonly Slider healthBar;
+    private readonly float maxHealth;
 
     public EnemyHealthBar(float maxHealth, Slider healthBar)
     {
@@ -18,9 +15,6 @@ public class EnemyHealthBar
     public void UpdateHealthBar(float currentHealth)
     {
         if (healthBar != null)
-        {
-            healthBar.value = currentHealth / maxHealth;
-        }
+            healthBar.normalizedValue = maxHealth > 0f ? Mathf.Clamp01(currentHealth / maxHealth) : 0f;
     }
 }
-

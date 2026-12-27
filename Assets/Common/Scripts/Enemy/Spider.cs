@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class Spider : MonoBehaviour, IEnemySub
@@ -18,7 +16,17 @@ public class Spider : MonoBehaviour, IEnemySub
     private float health = 1;
     private bool IsAlive { get { return health > 0; } }
 
-    public void Start()
+    private void OnEnable()
+    {
+        EnemyController.SetActive(this, true);
+    }
+
+    private void OnDisable()
+    {
+        EnemyController.SetActive(this, false);
+    }
+
+    private void Awake()
     {
         startPos = transform.position; // Сохраняем стартовую позицию
     }

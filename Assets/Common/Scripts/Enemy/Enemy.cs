@@ -1,35 +1,43 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
 [RequireComponent(typeof(EnemyMovement))]
 public class Enemy : MonoBehaviour, IEnemySub
 {
-    //TODO упростить
-    private GameObject playerObj;
-    private Player player;
-
     [SerializeField] private Slider bar;
     private EnemyHealthBar healthBar;
     private EnemyMovement enemyMovement;
     [SerializeField] private float health = 10;
-    private bool isNearbyPlayer;
 
     private AudioSource punchAudio;
 
-    //Таймер для нанесения урона
-    //TODO перенести в отдельный класс
-    private float timer = 0;
-    private float endOfTime = 1;
+    private float timer;
+    [SerializeField, Min(0.01f)] private float endOfTime = 1f;
+    [SerializeField, Min(0)] private float damage = 5f;
 
-    //Дамаг врага
-    private float damage = 5;
-
-    public float Health { get { return health; } set { health = value; } }
+    public float Health
+    {
+        get => health;
+        set
+        {
+            health = Mathf.Max(0f, value);
+            healthBar?.UpdateHealthBar(health);
+        }
+    }
     public bool IsAlive { get { return health > 0; } }
 
-    public void Start()
+    private void OnEnable()
+    {
+        timer = 0;
+        EnemyController.SetActive(this, true);
+    }
+
+    private void OnDisable()
+    {
+        EnemyController.SetActive(this, false);
+    }
+
+    private void Awake()
     {
         punchAudio = GetComponent<AudioSource>();
         
@@ -39,28 +47,20 @@ public class Enemy : MonoBehaviour, IEnemySub
 
             healthBar.UpdateHealthBar(health);
         }
-        playerObj = GameObject.FindGameObjectWithTag("Player");
-        player = playerObj.GetComponent<Player>();
         enemyMovement = GetComponent<EnemyMovement>();
     }
 
     public void OnTriggered()
     {
-        if (healthBar != null)
-        {
-            healthBar.UpdateHealthBar(health);
-        }
-
         if (enemyMovement.IsPlayerInAttackRange())
         {
-            Debug.Log("SDFd");
             timer += Time.deltaTime;
-            if(timer >= endOfTime)
+            if (timer >= endOfTime)
             {
                 timer = 0;
-                punchAudio.Play();
-                player.Health -= damage;
-                player.PlayPainSound();
+                if (punchAudio != null)
+                    punchAudio.Play();
+                enemyMovement.Target.TakeDamage(damage);
             }
         }
         else

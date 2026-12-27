@@ -1,20 +1,21 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class Potion : MonoBehaviour
 {
-    //Количество на которое прибавиться здоровье игрока
-    private float healthPoints = 25;
+    private const float HealthPoints = 25f;
+    private bool consumed;
 
     private void OnCollisionEnter(Collision collision)
     {
-        GameObject obj = collision.gameObject;
-        if (obj.CompareTag("Player"))
-        {
-            obj.GetComponent<Player>().Health += healthPoints;
+        if (consumed)
+            return;
 
-            Destroy(gameObject);
-        }
+        Player player = collision.collider.GetComponentInParent<Player>();
+        if (player == null)
+            return;
+
+        consumed = true;
+        player.Heal(HealthPoints);
+        Destroy(gameObject);
     }
 }

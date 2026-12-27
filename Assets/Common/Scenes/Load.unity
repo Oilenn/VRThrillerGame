@@ -132,7 +132,6 @@ GameObject:
   - component: {fileID: 105595896}
   - component: {fileID: 105595895}
   - component: {fileID: 105595894}
-  - component: {fileID: 105595893}
   m_Layer: 5
   m_Name: Canvas (1)
   m_TagString: Untagged
@@ -161,22 +160,6 @@ RectTransform:
   m_AnchoredPosition: {x: -0.01, y: 1.12}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &105595893
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 105595891}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f90966f202f6c704bb2c1c57c2d08356, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  mainMenu: {fileID: 0}
-  settings: {fileID: 0}
-  volume: {fileID: 0}
-  creators: {fileID: 0}
 --- !u!114 &105595894
 MonoBehaviour:
   m_ObjectHideFlags: 0

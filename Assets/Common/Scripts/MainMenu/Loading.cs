@@ -8,6 +8,6 @@ public class Loading : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        SceneManager.LoadSceneAsync(2);
+        SceneManager.LoadSceneAsync(GameScenes.Level);
     }
 }

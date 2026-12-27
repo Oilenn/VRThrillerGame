@@ -3687,7 +3687,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &389758548
 Transform:
   m_ObjectHideFlags: 0
@@ -4431,6 +4431,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b61f8c13e1a692a40bb12b74ed8342a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  levelGeometry: {fileID: 1970596716}
 --- !u!4 &434952386
 Transform:
   m_ObjectHideFlags: 0
@@ -12980,7 +12981,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 10.000002, y: 2.2204466e-16, z: 10}
   m_Center: {x: 0, y: 0.0000038146973, z: 0}
@@ -13085,7 +13086,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: 6a60ab475a32ae0448b56ad66aa3d2df, type: 3}
   m_Resource: {fileID: 8300000, guid: 6a60ab475a32ae0448b56ad66aa3d2df, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -15488,7 +15489,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: 1676118f3ae3756439c487b3685d78cf, type: 3}
   m_Resource: {fileID: 8300000, guid: 1676118f3ae3756439c487b3685d78cf, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -17387,7 +17388,7 @@ AudioListener:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1531758257}
-  m_Enabled: 1
+  m_Enabled: 0
 --- !u!82 &1531758260
 AudioSource:
   m_ObjectHideFlags: 0
@@ -19076,7 +19077,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: 6a60ab475a32ae0448b56ad66aa3d2df, type: 3}
   m_Resource: {fileID: 8300000, guid: 6a60ab475a32ae0448b56ad66aa3d2df, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -19879,7 +19880,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 10.000002, y: 2.2204466e-16, z: 10}
   m_Center: {x: 0, y: 0.0000038146973, z: 0}
@@ -19969,7 +19970,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: 6a60ab475a32ae0448b56ad66aa3d2df, type: 3}
   m_Resource: {fileID: 8300000, guid: 6a60ab475a32ae0448b56ad66aa3d2df, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
