@@ -10,6 +10,7 @@ public class Player : MonoBehaviour
     [SerializeField] private float health = MaxHealth;
 
     private AudioSource playerPain;
+    private bool levelCompleted;
 
     public float Health => health;
 
@@ -24,19 +25,28 @@ public class Player : MonoBehaviour
 
     public void Heal(float amount)
     {
-        if (amount > 0 && health > 0 && health < MaxHealth)
+        if (!levelCompleted && amount > 0 && health > 0 && health < MaxHealth)
             SetHealth(health + amount);
     }
 
     public void TakeDamage(float amount)
     {
-        if (health <= 0 || amount <= 0)
+        if (levelCompleted || health <= 0 || amount <= 0)
             return;
 
         if (playerPain != null)
             playerPain.Play();
 
         SetHealth(health - amount);
+    }
+
+    internal bool TryCompleteLevel()
+    {
+        if (levelCompleted || health <= 0)
+            return false;
+
+        levelCompleted = true;
+        return true;
     }
 
     private void SetHealth(float value)

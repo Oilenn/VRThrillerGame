@@ -1,33 +1,35 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class TheEnd : MonoBehaviour
 {
+    private const float TitleDuration = 8f;
+
     [SerializeField] private GameObject theEndTitle;
 
-    private float time;
-    private float targetTime = 8;
+    private bool showingTitle;
+    private float titleElapsed;
 
     private void Update()
     {
-        if (theEndTitle.activeSelf)
-        {
-            time += Time.deltaTime;
+        if (!showingTitle)
+            return;
 
-            if(time > targetTime)
-            {
-                SceneManager.LoadScene(GameScenes.MainMenu);
-            }
-        }
+        titleElapsed += Time.deltaTime;
+        if (titleElapsed < TitleDuration)
+            return;
+
+        showingTitle = false;
+        SceneManager.LoadScene(GameScenes.MainMenu);
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.CompareTag("Player"))
-        {
-            theEndTitle.SetActive(true);
-        }
+        if (theEndTitle == null || !other.gameObject.CompareTag("Player") ||
+            !other.TryGetComponent(out Player player) || !player.TryCompleteLevel())
+            return;
+
+        showingTitle = true;
+        theEndTitle.SetActive(true);
     }
 }
