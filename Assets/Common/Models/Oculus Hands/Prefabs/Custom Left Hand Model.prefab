@@ -361,7 +361,7 @@ Animator:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 109434732395284509}
   m_Enabled: 1
-  m_Avatar: {fileID: 9000000, guid: ca20b3907ff1c794cb89c1ad2cce8282, type: 3}
+  m_Avatar: {fileID: 9000000, guid: 94a02a89689f48f4cad5880d814bd59f, type: 3}
   m_Controller: {fileID: 9100000, guid: 0284ecac7be7e2d409126f62358d744b, type: 2}
   m_CullingMode: 1
   m_UpdateMode: 0
@@ -449,7 +449,7 @@ SkinnedMeshRenderer:
   m_Quality: 0
   m_UpdateWhenOffscreen: 0
   m_SkinnedMotionVectors: 1
-  m_Mesh: {fileID: 4300000, guid: ca20b3907ff1c794cb89c1ad2cce8282, type: 3}
+  m_Mesh: {fileID: 4300000, guid: 94a02a89689f48f4cad5880d814bd59f, type: 3}
   m_Bones:
   - {fileID: 109434732395451513}
   - {fileID: 109434732395451465}
