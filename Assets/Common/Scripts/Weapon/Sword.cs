@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Sword : MonoBehaviour, IWeapon
@@ -6,6 +7,7 @@ public class Sword : MonoBehaviour, IWeapon
     private const float MinHitInterval = 0.2f;
     private const float ComboWindow = 1.25f;
 
+    private readonly List<(Enemy Target, float Time)> recentHits = new List<(Enemy, float)>();
     private Enemy lastTarget;
     private float lastHitTime;
     private bool comboReady;
@@ -22,6 +24,7 @@ public class Sword : MonoBehaviour, IWeapon
 
     private void OnDisable()
     {
+        recentHits.Clear();
         lastTarget = null;
         comboReady = false;
     }
@@ -32,12 +35,18 @@ public class Sword : MonoBehaviour, IWeapon
             return;
 
         float now = Time.time;
-        bool sameTarget = enemy == lastTarget;
-        if (sameTarget && now < lastHitTime + MinHitInterval)
-            return;
+        for (int i = recentHits.Count - 1; i >= 0; i--)
+        {
+            var hit = recentHits[i];
+            if (hit.Target == null || now >= hit.Time + MinHitInterval)
+                recentHits.RemoveAt(i);
+            else if (hit.Target == enemy)
+                return;
+        }
 
-        bool doubleHit = sameTarget && comboReady && now <= lastHitTime + ComboWindow;
+        bool doubleHit = enemy == lastTarget && comboReady && now <= lastHitTime + ComboWindow;
         enemy.Health -= doubleHit ? BaseDamage * 2f : BaseDamage;
+        recentHits.Add((enemy, now));
 
         lastTarget = enemy;
         lastHitTime = now;
